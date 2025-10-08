@@ -1,30 +1,36 @@
-import { Dispatch, JSX, SetStateAction, useState, useEffect, useRef } from "react";
-import { Routes, BrowserRouter, Route, useNavigate, useLocation } from "react-router-dom";
-import { CustomButton } from "./components/CustomButton";
-import ProductList from "./components/ProductList.tsx";
-import ListOfAllGoods from "./components/ListOfAllGoods.tsx";
-import Header from "./components/Header.tsx";
-import Footer from "./components/Footer.tsx";
-import WishList from "./components/WishList.tsx";
-import MenuBurger  from "./components/MenuBurger.tsx";
-import ScrollToTopOnRouteChange from './components/ScrollToTopOnRouteChange.tsx';
-import { previewProducts, ProductObject } from "./productList.ts";
+import { useState, useEffect, useRef } from "react";
+import {
+  Routes,
+  BrowserRouter,
+  Route,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+import { CustomButton } from "./components/CustomButton.jsx";
+import ProductList from "./components/ProductList.jsx";
+import ListOfAllGoods from "./components/ListOfAllGoods.jsx";
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
+import WishList from "./components/WishList.jsx";
+import MenuBurger from "./components/MenuBurger.jsx";
+import ScrollToTopOnRouteChange from "./components/ScrollToTopOnRouteChange.jsx";
+import { previewProducts } from "./productList.js";
 import photoForPresentBlock from "./assets/imgs/photo-for-presentBlock.webp";
 import photoForAboutUs from "./assets/imgs/photo-for-aboutUs-block.webp";
+import photoForAboutUs_2 from "./assets/imgs/photo-for-aboutUs-block_second.webp";
+import photoForAboutUs_3 from "./assets/imgs/photo-for-aboutUs-block_third.webp";
+import photoForAboutUs_4 from "./assets/imgs/photo-for-aboutUs-block_fourth.webp";
 import photoLocationBlock from "./assets/imgs/photoLocationBlock.webp";
 import photoForPresentBlockMobileVersion from "./assets/imgs/photo-for-presentBlock_small-screen.webp";
 import "./style/App.scss";
 import "./style/resetDefaultStyle.css";
 
-interface AppPropsType {
-  funcChengeWishList: Dispatch<SetStateAction<ProductObject[]>>;
-}
-
-function AppContent({ funcChengeWishList }: AppPropsType): JSX.Element {
+function AppContent(funcChengeWishList) {
   const navigate = useNavigate();
-  const [activateMobileVersion, setActivateMobileVersion] = useState<boolean>(false);
+  const [activateMobileVersion, setActivateMobileVersion] = useState(false);
+  const [srcForAnimatePhoto, setSrcForAnimatePhoto] = useState(photoForAboutUs);
   const location = useLocation();
-  const contactBlock = useRef<HTMLDivElement | null>(null);
+  const contactBlock = useRef(null);
 
   useEffect(() => {
     if (location.hash) {
@@ -44,10 +50,34 @@ function AppContent({ funcChengeWishList }: AppPropsType): JSX.Element {
 
     return () => window.removeEventListener("resize", activateMobileVersion);
   }, []);
-  
+
+  useEffect(() => {
+    const allPhoto = [
+      photoForAboutUs,
+      photoForAboutUs_2,
+      photoForAboutUs_3,
+      photoForAboutUs_4,
+    ];
+
+    let index = 0;
+
+    const interval = setInterval(() => {
+      index = (index + 1) % allPhoto.length;
+      setSrcForAnimatePhoto(allPhoto[index]);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <main className="App">
-      <div className={activateMobileVersion ? "present-block mobile-version" : 'present-block'}>
+      <div
+        className={
+          activateMobileVersion
+            ? "present-block mobile-version"
+            : "present-block"
+        }
+      >
         <div className="present-block_information-block">
           <h1 className="information-block_title">Leaf & Cup</h1>
           <p className="information-block_description">
@@ -64,7 +94,11 @@ function AppContent({ funcChengeWishList }: AppPropsType): JSX.Element {
           </CustomButton>
         </div>
         <img
-          src={activateMobileVersion ? photoForPresentBlockMobileVersion : photoForPresentBlock}
+          src={
+            activateMobileVersion
+              ? photoForPresentBlockMobileVersion
+              : photoForPresentBlock
+          }
           alt="cap-of-tea"
           className="photo-for-presentBlock"
         />
@@ -73,6 +107,7 @@ function AppContent({ funcChengeWishList }: AppPropsType): JSX.Element {
       <ProductList
         arrayWithProducts={previewProducts}
         functToChangeList={funcChengeWishList}
+        classNameForCard="productList-card_product-map"
       />
 
       <div className="aboutUs">
@@ -105,7 +140,7 @@ function AppContent({ funcChengeWishList }: AppPropsType): JSX.Element {
         </ul>
 
         <img
-          src={photoForAboutUs}
+          src={srcForAnimatePhoto}
           alt="aboutUs_decoratePhoto"
           className="aboutUs_decoratePhoto"
         />
@@ -154,12 +189,12 @@ function AppContent({ funcChengeWishList }: AppPropsType): JSX.Element {
 }
 
 export default function App() {
-  const [wishList, setWishList] = useState<ProductObject[]>(() => {
+  const [wishList, setWishList] = useState(() => {
     const saved = localStorage.getItem("storage-with-wish-list");
     return saved ? JSON.parse(saved) : [];
   });
 
-  const [activeMenuBurger, setActiveMenuBurger] = useState<boolean>(false);
+  const [activeMenuBurger, setActiveMenuBurger] = useState(false);
 
   useEffect(() => {
     localStorage.setItem("storage-with-wish-list", JSON.stringify(wishList));
@@ -167,7 +202,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-    <ScrollToTopOnRouteChange />
+      <ScrollToTopOnRouteChange />
       <Header
         activeMenuBurger={activeMenuBurger}
         toggleModal={setActiveMenuBurger}
@@ -177,10 +212,12 @@ export default function App() {
           path="/leaf-and-cup"
           element={<AppContent funcChengeWishList={setWishList} />}
         />
+
         <Route
           path="/leaf-and-cup/list-of-allGoods"
           element={<ListOfAllGoods functToChangeList={setWishList} />}
         />
+
         <Route
           path="/leaf-and-cup/wish-list"
           element={
@@ -189,7 +226,10 @@ export default function App() {
         />
       </Routes>
 
-      <MenuBurger activeMenuBurger={activeMenuBurger} toggleMenuBurger={setActiveMenuBurger}/>
+      <MenuBurger
+        activeMenuBurger={activeMenuBurger}
+        toggleMenuBurger={setActiveMenuBurger}
+      />
       <Footer />
     </BrowserRouter>
   );

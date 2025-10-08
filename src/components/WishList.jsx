@@ -1,22 +1,15 @@
-import { JSX, SetStateAction, Dispatch, useState } from "react";
-import { ProductObject } from "../productList.ts";
-import useScreenResize from "../useScreenResize.ts";
+import { useState } from "react";
+import useScreenResize from "../hooks/useScreenResize.js";
 import iconForRemoveBtn from "../assets/imgs/icons/remove.svg";
 import photoForWishList from "../assets/imgs/photo-for-wishList.webp";
 import photoForWishListSecondVariant from "../assets/imgs/photo-for-wishList-second-variant.webp";
 import "../style/WishList.scss";
 
-interface PropsForWishList {
-  wishList: ProductObject[] | [];
-  functToChangeList: Dispatch<SetStateAction<ProductObject[]>>;
-}
+export default function WishList({ wishList, functToChangeList }) {
+  const [activateSecondPhoto, setActivateSecondPhoto] = useState(false);
 
-export default function WishList({wishList, functToChangeList}: PropsForWishList): JSX.Element {
-  const [activateSecondPhoto, setActivateSecondPhoto] =
-    useState<boolean>(false);
-
-  function removeProdFromWishist(id: number) {
-    functToChangeList((prev: ProductObject[]) => {
+  function removeProdFromWishist(id) {
+    functToChangeList((prev) => {
       const newList = prev.filter((_, index) => index !== id);
       localStorage.setItem("storage-with-wish-list", JSON.stringify(newList));
 
@@ -48,13 +41,11 @@ export default function WishList({wishList, functToChangeList}: PropsForWishList
               }
               alt="photo-for-wishList"
             />
+          </div>
         </div>
 
-
-        </div>
-
-      {wishList.length != 0 ? (
-        <ul className="wish-list_products">
+        {wishList.length != 0 ? (
+          <ul className="wish-list_products">
             {wishList.map((item, index) => (
               <li className="products_product-card" key={index}>
                 <img
@@ -77,7 +68,7 @@ export default function WishList({wishList, functToChangeList}: PropsForWishList
                 </div>
               </li>
             ))}
-        </ul>
+          </ul>
         ) : (
           <h2 className="message-about-empty-list">Здесь пусто...</h2>
         )}

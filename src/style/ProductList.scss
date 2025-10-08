@@ -8,6 +8,7 @@
   gap: 40px;
 
   .productList-card_product-map {
+    position: relative;
     background-color: rgba(115, 103, 47, 30%);
     border-radius: 30px;
     padding: 20px;
@@ -16,6 +17,15 @@
     flex-direction: column;
     color: App.$secnd_main_color;
     gap: 10px;
+    opacity: 0;
+    transform: translateY(-30%);
+    transition: all 0.8s;
+
+    &.showList {
+      transform: translateY(0);
+      opacity: 1;
+      transition-delay: calc(0.15s * var(--li));
+    }
 
     .product-map_prodPhoto {
       width: 54%;

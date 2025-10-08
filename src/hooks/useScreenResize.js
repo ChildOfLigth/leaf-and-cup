@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export default function useScreenResize(callback: () => void | boolean) {
+export default function useScreenResize(callback) {
     useEffect(() => {
         callback();
 

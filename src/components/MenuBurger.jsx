@@ -1,13 +1,7 @@
-import { JSX, Dispatch, SetStateAction } from "react";
 import { Link } from "react-router";
 import "../style/MenuBurger.scss";
 
-interface MenuBurgerProps {
-  activeMenuBurger: boolean;
-  toggleMenuBurger: Dispatch<SetStateAction<boolean>>;
-}
-
-export default function MenuBurger({ activeMenuBurger, toggleMenuBurger }: MenuBurgerProps): JSX.Element {
+export default function MenuBurger({ activeMenuBurger, toggleMenuBurger }) {
   return (
     <div
       className="menu-burger"

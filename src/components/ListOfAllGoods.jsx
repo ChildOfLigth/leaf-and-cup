@@ -1,14 +1,18 @@
-import { JSX, Dispatch, SetStateAction } from "react";
+import { useEffect, useState } from "react";
 import decoratForTeaQualSection from "../assets/imgs/photo-for-productList-component.webp";
-import ProductList from "./ProductList";
-import { productsList, ProductObject } from "../productList.ts";
+import ProductList from "./ProductList.jsx";
+import { productsList } from "../productList.js";
 import "../style/ListOfAllGoods.scss";
 
-interface PropsListOfAllGoods {
-  functToChangeList: Dispatch<SetStateAction<ProductObject[]>>,
-}
+export default function ListOfAllGoods({ functToChangeList }) {
+  const [show, setShow] = useState(false);
 
-export default function ListOfAllGoods({functToChangeList}: PropsListOfAllGoods): JSX.Element {
+  useEffect(() => {
+    const activeShowClass = setTimeout(() => setShow(true), 20);
+
+    return () => clearTimeout(activeShowClass);
+  }, []);
+
   return (
     <div className="list-all-goods">
       <div className="list-all-goods_quality-of-ourTea">
@@ -29,7 +33,7 @@ export default function ListOfAllGoods({functToChangeList}: PropsListOfAllGoods)
         </div>
       </div>
 
-      <ProductList arrayWithProducts={productsList} functToChangeList={functToChangeList}/>
+      <ProductList arrayWithProducts={productsList} functToChangeList={functToChangeList} classNameForCard={`productList-card_product-map ${show ? 'showList' : ''}`}/>
     </div>
   );
 }

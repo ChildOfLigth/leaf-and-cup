@@ -1,8 +1,7 @@
-import { JSX } from "react";
 import { Outlet, Link } from "react-router-dom";
 import "../style/Footer.scss";
 
-export default function Footer(): JSX.Element {
+export default function Footer() {
   return (
     <>
       <footer>
